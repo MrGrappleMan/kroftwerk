@@ -1,18 +1,18 @@
 # 🍥 Bento
 
-Workstation focused MacOS nix configuration repository for performance, \
-productivity and energy efficiency.
+A workstation/server focused macOS productivity kit with system enhancements
+
+## ⚡ Features
 
 ## ⚠️ Requirements
 
-- Apple Silicon
-- Authentic macOS, non hackintosh
-- System Integrity Protection present, csrutil enabled
-- Latest macOS version, beta doesn't matter
+- Authentic Apple Silicon device
+- SIP enabled
+- Latest macOS, beta preferred
 - Part of sudoers/admin access
-- Single user, this breaks on multi user setups
+- Single user only
 
-## ✨ Modes and expected setup
+## 🔢 Modes for expected setup
 
 1. Interface
 
@@ -32,7 +32,7 @@ productivity and energy efficiency.
 - Prefer a Mac Mini or Mac Studio
 - Compatible with iMacs
 
-## ⚙️ Installation
+## ⚙️ Install
 
 Run this in any terminal, follow the instructions, then reboot after \
 installation to apply changes
