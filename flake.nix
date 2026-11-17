@@ -26,7 +26,7 @@
   outputs = { self, nixpkgs, nix-darwin, nix-homebrew, home-manager, flake-parts, ... }@inputs: {
 
     darwinConfigurations = {
-      "worker" = nix-darwin.lib.darwinSystem {
+      "server" = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
         modules = [
           nix-homebrew.darwinModules.nix-homebrew
@@ -38,7 +38,7 @@
           ./modules/pmset
         ];
       };
-      "interface"
+      "client"
     };
   };
 }

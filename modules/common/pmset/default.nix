@@ -5,7 +5,7 @@
     # You must balance power consumption, data integrity, security, NAND wear appropriately as per the situation.
     # Use Caffeine on macbooks to keep the system running for tasks like compiling, rendering, or running simulations.
     # Use TouchID for convenience or disable lock upon screen sleep
-    # Sources: 
+    # Sources:
       # https://ss64.com/mac/pmset.html
       # https://www.unix.com/man_page/osx/1/pmset/
       # https://www.dssw.co.uk/reference/pmset/
@@ -39,10 +39,8 @@
         # Disk only, RAM contents are discarded immediately after hibernation.
         # Can be frustrating if you need to wake up quickly from hibernation, else maintains battery well.
 
-    # Source-agnostic settings:
-      sudo pmset -a displaysleep 4
 
-    # sudo pmset -a powermode 0
+    sudo pmset -a powermode 0
     # Set to auto for all power sources, intelligent regulation.
     # It prioritizes efficiency, with uncapped safe performance levels.
 
@@ -50,26 +48,11 @@
     # ... > Sleep > [ Standby, proceed to trigger hibernation if 1 ] > Write to disk > ...
     # Works on HB25/HB3, not HB0. Entering standby stops power nap functionality.
 
-    # Source-specific settings:
-    # Where different settings for each source yields better results.
-
     # Battery Power (BAT -b)
     # HB3 is a good balance here
     pmset -b hibernatemode 3
 
-    # Backup power UPSes (UPS -u)
-    # The system is at a critical situation, hibernate to disk fast.
+    # UPS / Power banks (UPS -u)
 
-    # Charger / Wall Power (AC -c)
-    # Optimized for reduced disk writes, background process activity persistence and clusters
-    # Portable power banks may get detected as this mode and waste battery life, though inbuilt batteries are designed to last.
-    # Sleep manually on power banks as a workaround for now, and unplug once fully charged. Replug at around 50%.
-    pmset -c hibernatemode 0 # Never hibernate writes to disk.
-    pmset -c sleep 0 # Let background tasks run (eg. BOINC). Can set to +ve, but be sure to have a way to wake headless systems.
-    pmset -c standby 0 # Never trigger the hibernation action if accidentally in sleep (partially redundant with hibernatemode 0)
-    pmset -c autopoweroff 0 # Extra EU compliance measure to be disabled.
-    pmset -c womp 1 # Wake on LAN (WOL) support if accidentally sleeping.
-    pmset -c disksleep 60 # Low mechanical stress, longer HDD lifespan.
-    pmset -c autorestart 1 # Automatically start the system again after a crash or power failure.
   '';
 }

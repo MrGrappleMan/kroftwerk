@@ -4,7 +4,6 @@ with lib;
 
 {
   config = {
-    # Packages for the thin client/interface with GUI apps use and interaction with the worker
     homebrew = {
       brews = [
 

@@ -1,9 +1,7 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-# Basic fixes attempts
-    echo "🔧 Attempting safe system problem fixes"
-    echo "Expect minor slowdowns due to cache removal"
+# Safe fixes
     # Reset ATS font database
         sudo atsutil databases -remove
     # User and system caches
@@ -12,18 +10,15 @@ set -euo pipefail
     # DNS cache
         sudo dscacheutil -flushcache
         sudo killall -HUP mDNSResponder
-    # Reset ambient display sensors
+    # Ambient display sensors
         sudo pmset resetdisplayambientparams
-# Risky fix methods
-    echo "🔧 Attempting risky problem fixes"
-    # .DS_Store wipe
-        echo "Wipe .DS_Store files?"
-        echo "Any custom folder arrangements, sorted views, or specific icon placements that"
-        echo "you have manually arranged in Finder will be reset to default to fix issues"
+# Unsafe fixes
+    # .DS_Store wipe in home
+        echo "Reset custom icon positions, window sizes, custom backgrounds and sort orders?"
+        echo "Wiping DS_Store files wont cause system harm, but is a potential fix"
         echo -n "Continue? : "
         if [[ "$reply" == "y" || "$reply" == "Y" ]]; then
-            find ~ -name '.DS_Store' -depth -exec rm {} \;
+            find ~ -name '.DS_Store' -delete;
         fi
-# Reboot
-    echo "It is recommended to reboot as soon as possible"
-echo "avoid doing any important work till you reboot"
+# Done
+    echo "Fix attempt complete! Restart suggested"
