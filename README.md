@@ -1,14 +1,14 @@
-# 🛠️ KroftW3rk
+# 🛠️ KroftWerk
 
-A workstation/server focused macOS productivity kit with system enhancements
+A modern macOS productivity kit with system enhancements
 
 ## ⚠️ Requirements
 
 - Authentic Apple Silicon device
 - SIP enabled
-- Latest macOS, beta preferred
-- Part of sudoers/admin access
-- Single user only
+- Latest macOS, beta accepted
+- Have full machine ownership
+- Single user only, root not considered
 
 ## 🔢 Expected setup
 
@@ -20,31 +20,39 @@ Quiet workspace, portability, better battery
 - Avoids Electron apps and heavy workloads
 - Offloads intensive tasks over SSH/Tailscale
 - Saves power as much as it can
-- Expects Macbook Air, Macbook Neo
-- Compatible with Macbook Pro
+- Good with Macbook Air, Macbook Neo
+- Acceptable with Macbook Pro, performance will go unused
 
 2. Server
 
-Better performance, optimal airflow, no battery drain
+Better performance, optimal airflow, no energy restrictions.
+Apple designed these machines with frontend/direct usage in mind
+though they work excpetionally well for home clusters and HPC.
 
 - AC power exclusive Macs
 - Runs heavy workloads
 - Ethernet only
-- Never sleeps
-- FileVault off, auto login on
-- Headless - get a dummy display adapter
+- Never sleeps unless UPS
+- FileVault off, auto login optional
+- Headless, dummy adapter not needed
 - Optional fallbacks - WiFi, WoL, GUI screen sharing
-- Prefer a Mac Mini or Mac Studio
-- Compatible with iMacs
-
-For standard x86/arm PCs, use a distro with no DE
-in depth development is yet to be done.
+- Good with Mac Mini, Mac Studio
+- Acceptable with iMacs, screen goes unutilized
 
 ## ⚙️ Install
 
-Save any important work prior execution
+Save your work before running this
 Run this in any terminal and follow the instructions
 
 ```zsh
 zsh -c "$(curl -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0" -sSL https://raw.githubusercontent.com/MrGrappleMan/kroftwerk/refs/heads/main/start.sh)"
 ```
+
+## ⏹️ App selection
+
+Standards for how programs/apps are chosen
+
+- Prefer modern equivalents with low overhead
+- Strong bias to Rust usage
+- Electron avoided
+- Context-specific installs for each device type

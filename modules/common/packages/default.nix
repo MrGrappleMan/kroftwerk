@@ -30,7 +30,7 @@ with lib;
           cleanup = "none";
       };
 
-      # Repositories / Taps - get all for convenience
+      # Repos / Taps - get all for fast access
       taps = [
         "pol-rivero/tap"
         "glzr-io/tap"
@@ -40,85 +40,25 @@ with lib;
         "vaibhav-mattoo/bitchat-tui"
         "teamookla/speedtest"
       ];
-
       brews = [
-        "defaultbrowser" # Set default browser
-        "mosh"
-        "sshuttle"
         "tailscale"
         "wireguard"
+        "mosh"
         "tor"
         "snowflake"
-        "onionhop"
-        "speedtest-cli"
         "git"
         "git-lfs"
         "jj"
-        "jjui"
-        "rust"
-        "swift"
-        "xcode-build-server"
         "python"
-        "llvm"
-        "gcc"
-        "clang"
-        "podman-compose"
-        "podman-desktop"
-        "kubectl"
-      ];
-      # Common
-      casks = [
-      "utm"
-      "localsend"
-      ];
-      brews = [
-      "obs"
-      ];
-      # Worker
-      casks = [
-        "boinc"
-        "ollama"
-        "ffmpeg"
         "fish"
-        "aria2"
         "zoxide"
         "fzf"
-        "macfuse"
-        "podman"
-        "mas" # Like winget for App Store
-      ];
-      brews = [
-      ];
-      # Interface
-      casks = [
-        "glazewm"
-        "zebar"
-        "raycast"
-        "maintenance"
-        "onlyoffice"
-        "github-desktop-plus"
-        "zed"
-        "warp"
-        "bitchat-tui"
-        "tor-browser@alpha"
-        "moonlight"
-      ];
-      brews = [
-      ];
-      # Hacker hai bhai
-      casks = [
-        "nmap"
-        "wireshark"
-        "ncrack"
-        "aircrack-ng"
-      ]
-      brews = [
-      ];
-      # Creativitymaxxing
-      casks = [
-      ]
-      brews = [
-      ];
+        "mas"
+    ];
+    casks = [
+      "macfuse"
+      "maintenance"
+    ];
     };
   };
 }

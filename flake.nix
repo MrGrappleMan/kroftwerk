@@ -1,6 +1,5 @@
 {
-  description = "A MacOS productivity suite";
-
+  description = "A modern macOS productivity kit with system enhancements";
   inputs = {
     lix-module = {
       url = "https://git.lix.systems/lix-project/nixos-module/archive/main.tar.gz";
@@ -22,9 +21,7 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
   };
-
   outputs = { self, nixpkgs, nix-darwin, nix-homebrew, home-manager, flake-parts, ... }@inputs: {
-
     darwinConfigurations = {
       "server" = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
