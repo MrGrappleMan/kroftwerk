@@ -1,10 +1,10 @@
-{ config, pkgs, ... }: {
+{ config, lib, pkgs, ... }: {
 
-  system.activationScripts.postUserActivation.text = ''
+  system.activationScripts.postActivation.text = lib.mkAfter ''
     # Base/Common - can be overridden
-      sudo pmset -a displaysleep 4
+      /usr/bin/pmset -a displaysleep 4 || true
     # Battery Power (BAT -b)
-      pmset -b hibernatemode 3
+      /usr/bin/pmset -b hibernatemode 3 || true
     # UPS (UPS -u)
       # Behave just like on battery
   '';

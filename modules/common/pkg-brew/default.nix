@@ -16,10 +16,9 @@ with lib;
   config = {
     nix-homebrew = {
       enable = true;
+      user = config.system.primaryUser;
       enableRosetta = false; # Remove compatibility
-      # Enable Homebrew analytics - https://docs.brew.sh/Analytics
-      # Helps maintainers fix bugs, saves time, private with only relevant data sent
-      enableAnalytics = true;
+      autoMigrate = true; # Adopt existing Homebrew installation if present
     };
     # Global homebrew config and packages
     homebrew = {
@@ -35,7 +34,6 @@ with lib;
         "pol-rivero/tap"
         "glzr-io/tap"
         "domt4/autoupdate"
-        "homebrew/cask-cask"
         "center2055/onionhop"
         "vaibhav-mattoo/bitchat-tui"
         "teamookla/speedtest"

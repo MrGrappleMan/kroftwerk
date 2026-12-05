@@ -8,7 +8,7 @@ A modern macOS productivity kit with system enhancements
 - SIP enabled
 - Latest macOS, beta accepted
 - Have full machine ownership
-- Single user only, root not considered
+- Single user only, root not considered in this
 
 ## 🔢 Expected setup
 
@@ -52,7 +52,8 @@ zsh -c "$(curl -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragm
 
 Standards for how programs/apps are chosen
 
-- Prefer modern equivalents with low overhead
+- Prefer modern, native equivalents with low overhead
 - Strong bias to Rust usage
 - Electron avoided
 - Context-specific installs for each device type
+- Do not require SIP to be off

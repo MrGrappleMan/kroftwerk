@@ -27,9 +27,9 @@ with lib;
         "obs"
         "localsend"
       ];
-      masApps = ]
+      masApps = {
         "speedtest-by-ookla" = 1153157709;
-      ];
+      };
     };
   };
 }

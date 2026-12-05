@@ -1,9 +1,9 @@
 { config, pkgs, ... }: {
 
-  system.activationScripts.postUserActivation.text = ''
-    sudo pmset -a powermode 0
+  system.activationScripts.postActivation.text = ''
+    /usr/bin/pmset -a powermode 0 || true
       # Set to auto for all power sources, intelligent regulation.
-    sudo pmset -a standby 1
+    /usr/bin/pmset -a standby 1 || true
       # ... > Sleep > [ Standby, proceed to trigger hibernation if 1 ] > Write to disk > ...
       # Works on HB25/HB3, not HB0. Entering standby stops power nap functionality.
   '';
