@@ -1,4 +1,4 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env sh
 set -eo pipefail
 
 clear || true
@@ -76,24 +76,6 @@ done
 echo "Selected mode: $mode"
 
 # Dependencies
-    # Load existing Nix environment if already installed
-    if [[ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
-        source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-    fi
-
-    # Get Lix OR upgrade Nix to Lix if upstream Nix is present
-    if command -v nix >/dev/null 2>&1; then
-        nix_ver=$(nix --version 2>&1 || true)
-        if [[ "$nix_ver" != *"Lix"* ]]; then
-            curl -sSf -L "https://git.lix.systems/lix-project/lix/raw/tag/2.95.3/misc/upgrade-lix.sh" | sudo --preserve-env=PATH bash -s -- 2.95.3
-        fi
-    else
-        curl --proto '=https' --tlsv1.2 -sSf -L https://install.lix.systems/lix | sh -s -- install --no-confirm
-    fi
-    if [[ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
-        source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-    fi
-
     # Brew
     if [[ ! -x /opt/homebrew/bin/brew ]] && [[ ! -x /usr/local/bin/brew ]] && ! command -v brew >/dev/null 2>&1; then
         NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -108,7 +90,6 @@ echo "Selected mode: $mode"
     if ! git --version >/dev/null 2>&1; then
         brew install git
     fi
-
 # Apply
     # Repo
     repo_dir="$HOME/.config/nix-darwin"
@@ -116,27 +97,6 @@ echo "Selected mode: $mode"
     mkdir -p "${repo_dir:h}"
     git clone https://github.com/MrGrappleMan/kroftwerk "$repo_dir"
     cd "$repo_dir"
-
     # Apply onto system
     target_user="$(id -un)"
-    nix_bin="$(command -v nix)"
-    if command -v darwin-rebuild >/dev/null 2>&1; then
-        darwin_rebuild_bin="$(command -v darwin-rebuild)"
-        sudo env KROFTWERK_USER="$target_user" PATH="$PATH" "$darwin_rebuild_bin" switch \
-            --flake "$repo_dir#$mode" \
-            --impure \
-            --option extra-experimental-features "nix-command flakes" \
-            --no-write-lock-file \
-            --refresh
-    else
-        sudo env KROFTWERK_USER="$target_user" PATH="$PATH" "$nix_bin" \
-            --extra-experimental-features "nix-command flakes" \
-            run github:nix-darwin/nix-darwin#darwin-rebuild -- switch \
-            --flake "$repo_dir#$mode" \
-            --impure \
-            --no-write-lock-file \
-            --refresh
-    fi
-
-# Reboot reminder
-echo "Reboot to apply changes"
+# Reboot

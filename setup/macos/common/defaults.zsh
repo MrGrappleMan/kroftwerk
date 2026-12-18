@@ -1,9 +1,5 @@
-{ config, pkgs, ... }: {
-
-  system.activationScripts.postActivation.text = ''
-    PRIMARY_USER="${config.system.primaryUser}" /bin/zsh -euo pipefail <<'ZSH'
+PRIMARY_USER="${config.system.primaryUser}" /bin/zsh -euo pipefail <<'ZSH'
     # Setup
-        echo "⚙️ Applying macOS defaults..."
         PRIMARY_UID="$(/usr/bin/id -u -- "$PRIMARY_USER" 2>/dev/null || true)"
         USER_HOME="/Users/$PRIMARY_USER"
         BYHOST_CC="$USER_HOME/Library/Preferences/ByHost/com.apple.controlcenter"
@@ -198,9 +194,3 @@
         # Window Server
         apply_defaults sys_default "/Library/Preferences/com.apple.windowserver" \
             DisplayResolutionEnabled -bool true
-
-    # Apply changes
-        restart_apps cfprefsd Dock Finder SystemUIServer ControlCenter
-    ZSH
-  '';
-}
