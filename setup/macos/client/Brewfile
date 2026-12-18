@@ -1,0 +1,21 @@
+brew "defaultbrowser"
+brew "sshuttle"
+brew "jjui"
+brew "podman-tui"
+brew "kubectl"
+brew "bitchat-tui"
+
+cask "onionhop"
+cask "glazewm"
+cask "zebar"
+cask "raycast"
+cask "onlyoffice"
+cask "gitcomet"
+cask "zed"
+cask "warp"
+cask "tor-browser@alpha"
+cask "moonlight"
+cask "obs"
+cask "localsend"
+
+mas "speedtest-by-ookla", id: 1153157709

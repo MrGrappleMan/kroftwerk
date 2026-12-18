@@ -1,9 +1,4 @@
-{ config, pkgs, ... }: {
-
-  system.activationScripts.postActivation.text = ''
-    echo "⚙️ Running miscellaneous system tweaks..."
-    # Enable Firewall
-    /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on || true
+/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on || true
 
     # Time Machine
       #tmutil enable
@@ -18,5 +13,3 @@
     if [ -x /opt/homebrew/bin/defaultbrowser ]; then
       sudo -u "${config.system.primaryUser}" /opt/homebrew/bin/defaultbrowser safari || true
     fi
-  '';
-}

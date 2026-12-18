@@ -4,13 +4,6 @@ set -eo pipefail
 clear || true
 cd ~
 
-# macOS
-if [[ "$OSTYPE" != darwin* ]]; then
-    echo "Error: Only macOS is supported" >&2
-    echo "Try https://github.com/MrGrappleMan/aldehyde for Linux"
-    exit 1
-fi
-
 # Standard user
 if [[ $UID -eq 0 ]]; then
     echo "Error: Do not run this script as root!" >&2

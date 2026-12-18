@@ -1,13 +1,19 @@
 # 🛠️ KroftWerk
 
-A modern macOS productivity kit with system enhancements
+A modern macOS and Linux productivity kit with in-depth system enhancements
+
+## ⚝ Features
+
+- Faster navigations with minimal animations
+- Better visibility with greater contrast
+- Pre-installed modern tools with low resource usage
 
 ## ⚠️ Requirements
 
 - Authentic Apple Silicon device
 - SIP enabled
-- Latest macOS, beta accepted
-- Have full machine ownership
+- Latest macOS, beta acceptable
+- Full machine ownership
 - Single user only, root not considered in this
 
 ## 🔢 Expected setup

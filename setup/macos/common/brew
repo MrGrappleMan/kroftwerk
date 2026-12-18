@@ -1,0 +1,12 @@
+
+      user = config.system.primaryUser;
+      enableRosetta = false; # Remove compatibility
+      autoMigrate = true; # Adopt existing Homebrew installation if present
+    };
+    # Global homebrew config and packages
+    homebrew = {
+        enable = true;
+        onActivation = {
+          autoUpdate = true;
+          upgrade = true;
+          cleanup = "none";

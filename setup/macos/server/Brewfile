@@ -1,0 +1,16 @@
+
+brew "speedtest-cli"
+brew "rust"
+brew "swift"
+brew "xcode-build-server"
+brew "llvm"
+brew "gcc"
+brew "clang"
+brew "podman"
+brew "podman-compose"
+brew "ffmpeg"
+brew "aria2"
+
+cask "utm"
+cask "boinc"
+cask "ollama"
