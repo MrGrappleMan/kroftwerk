@@ -1,3 +1,5 @@
+#!/usr/bin/env zsh
+
 # Base/Common - can be overridden
   /usr/bin/pmset -a displaysleep 4 || true
 # Battery Power (BAT -b)

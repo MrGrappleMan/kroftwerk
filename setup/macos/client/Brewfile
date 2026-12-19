@@ -14,8 +14,8 @@ cask "gitcomet"
 cask "zed"
 cask "warp"
 cask "tor-browser@alpha"
-cask "moonlight"
 cask "obs"
 cask "localsend"
+cask "search-browser"
 
 mas "speedtest-by-ookla", id: 1153157709

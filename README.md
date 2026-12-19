@@ -1,6 +1,6 @@
 # 🛠️ KroftWerk
 
-A modern macOS and Linux productivity kit with in-depth system enhancements
+A modern macOS and Linux developer productivity kit with in-depth system enhancements
 
 ## ⚝ Features
 

@@ -1,4 +1,5 @@
-system.activationScripts.postActivation.text = ''
+#!/usr/bin/env zsh
+
   /usr/bin/pmset -a powermode 0 || true
     # Set to auto for all power sources, intelligent regulation.
   /usr/bin/pmset -a standby 1 || true

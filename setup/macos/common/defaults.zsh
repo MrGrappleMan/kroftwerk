@@ -1,3 +1,5 @@
+#!/usr/bin/env zsh
+
 PRIMARY_USER="${config.system.primaryUser}" /bin/zsh -euo pipefail <<'ZSH'
     # Setup
         PRIMARY_UID="$(/usr/bin/id -u -- "$PRIMARY_USER" 2>/dev/null || true)"

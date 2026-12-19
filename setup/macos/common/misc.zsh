@@ -1,3 +1,5 @@
+#!/usr/bin/env zsh
+
 /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on || true
 
     # Time Machine

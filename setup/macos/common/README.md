@@ -5,9 +5,10 @@ You must balance power consumption, data integrity, security, NAND wear appropri
 Use Caffeine on macbooks to keep the system running for tasks like compiling, rendering, or running simulations.
 Use TouchID for convenience or disable lock upon screen sleep
 Sources:
-- https://ss64.com/mac/pmset.html
-- https://www.unix.com/man_page/osx/1/pmset/
-- https://www.dssw.co.uk/reference/pmset/
+
+- [SS64](https://ss64.com/mac/pmset.html)
+- [UNIX manual](https://www.unix.com/man_page/osx/1/pmset/)
+- [DSSW](https://www.dssw.co.uk/reference/pmset/)
 
 ## displaysleep ( No HID input > Display sleep )
 
