@@ -1,7 +1,7 @@
 #!/usr/bin/env fish
 
 # alias
-    alias fpk "flatpak --system" # Main alias
+    alias fpk "flatpak --system" # general
     alias fpkrepo+ "flatpak --system remote-add --if-not-exists" # Repository add
     alias fpkrepo- "flatpak --system remote-delete --force" # Repository remove
     alias fpkpkg+ "flatpak --system install -y --noninteractive --or-update" # Package add

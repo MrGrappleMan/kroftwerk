@@ -23,9 +23,10 @@ Sources:
  Y: System sleeps after Y minutes of inactivity
 
 ## disksleep ( No I/O activity to target external HDD > Disk sleeps )
+
  Sleep timer for external HDDs
  0: Motor never stops, but high disk lifes
- +ve X  integers: Make disk sleep after X minutes of inactivity. Some believe that the value does not matter, as the hardware decides when to make the disk sleep.
+ +ve X integers: Make disk sleep after X minutes of inactivity. Some believe that the value does not matter, as the hardware decides when to make the disk sleep.
  No impact on SSDs, Internal NAND chip is firmware managed.
 
 ## hibernatemode
